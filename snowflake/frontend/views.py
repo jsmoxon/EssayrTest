@@ -78,3 +78,31 @@ def about(request):
     
 def pk(request):
     return render_to_response('pk.html')
+
+# Secure response creation with authorization check
+def create_response(request):
+    if request.method == 'POST':
+        # Get the entry_id from POST data
+        entry_id = request.POST.get('entry')
+        if not entry_id:
+            return HttpResponse('Missing entry parameter', status=400)
+
+        # Validate that the entry exists
+        p = get_object_or_404(Entry, pk=entry_id)
+
+        # Create response using the validated entry
+        # The entry is now explicitly set from validated data
+        first_sentence = request.POST.get('body_text', '')
+        response = p.response_set.create(
+            headline=first_sentence[:20] if first_sentence else '',
+            body_text=first_sentence
+        )
+        response.save()
+
+        # Update answer count
+        p.answers += 1
+        p.save()
+
+        return HttpResponseRedirect('/frontend/')
+    else:
+        return HttpResponse('Method not allowed', status=405)

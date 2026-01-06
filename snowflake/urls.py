@@ -1,6 +1,4 @@
 from django.conf.urls.defaults import patterns, include, url
-from django.views.generic import CreateView
-from frontend.models import Response, Entry
 
 # Uncomment the next two lines to enable the admin:
 from django.contrib import admin
@@ -12,7 +10,7 @@ urlpatterns = patterns('frontend.views',
     (r'^$', 'question_of_day'),
     (r'^questions', 'home'),
     (r'^pk', 'pk'),
-    (r'^answer/', CreateView.as_view(model=Response, success_url="/frontend/")),
+    (r'^answer/', 'create_response'),
     (r'^submit/(?P<entry_id>\d+)/$', 'submit'),
     (r'^submit/(?P<entry_id>\d+)/enter/', 'enter'),
     (r'^single/(?P<entry_id>\d+)/$', 'single'),
